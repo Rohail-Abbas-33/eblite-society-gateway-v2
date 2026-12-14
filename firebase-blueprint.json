@@ -1,0 +1,373 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student identity, Digital Student ID credentials, academic session, CNIC verification flag, and pledge record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "rollNumber": { "type": "string", "maxLength": 32, "pattern": "^([0-9]{2}-(EE|BMET)-[0-9]{1,4})?$" },
+        "department": { "type": "string", "enum": ["EE", "BMET", ""] },
+        "sessionSpan": { "type": "string", "maxLength": 40 },
+        "pledgeSigned": { "type": "boolean" },
+        "pledgeSignedAt": { "type": "string", "maxLength": 40 },
+        "cnicVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "studentName", "rollNumber", "department", "sessionSpan", "pledgeSigned", "pledgeSignedAt", "cnicVerified", "createdAt", "updatedAt"]
+    },
+    "CnicVerification": {
+      "title": "CnicVerification",
+      "description": "Strictly isolated PII record storing Pakistani CNIC for President, Vice President, and Supervisor executive verification.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "cnic": { "type": "string", "maxLength": 15, "pattern": "^[0-9]{5}-[0-9]{7}-[0-9]$" },
+        "requestedRole": { "type": "string", "enum": ["President", "Vice President", "Supervisor"] },
+        "status": { "type": "string", "enum": ["pending", "verified"] },
+        "verifiedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "cnic", "requestedRole", "status", "verifiedAt", "createdAt", "updatedAt"]
+    },
+    "DirectoryAppointment": {
+      "title": "DirectoryAppointment",
+      "description": "Real registered student or faculty appointed by verified President or Vice President to an official Society Directory slot.",
+      "type": "object",
+      "properties": {
+        "slotId": { "type": "string", "maxLength": 64 },
+        "roleTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "group": { "type": "string", "enum": ["Executive", "Finance", "Secretariat", "JuniorCore", "Production"] },
+        "userId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rollNumber": { "type": "string", "maxLength": 32 },
+        "department": { "type": "string", "enum": ["EE", "BMET", "Faculty", ""] },
+        "sessionSpan": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "appointedBy": { "type": "string", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotId", "roleTitle", "group", "userId", "studentName", "rollNumber", "department", "sessionSpan", "contactEmail", "appointedBy", "visibility", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Privileged executive roles (President, Vice President, Supervisor) authorized for RBAC management.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["President", "Vice President", "Supervisor"] },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "assignedBy", "createdAt", "updatedAt"]
+    },
+    "SocietyEvent": {
+      "title": "SocietyEvent",
+      "description": "Public society event with status, chief guest, venue, schedule, and custom banner reference. Contains zero financial data.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Academic", "Technical", "Sports", "Cultural", "Social", "Operations"] },
+        "description": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["live", "pending", "completed"] },
+        "chiefGuest": { "type": "string", "maxLength": 140 },
+        "venue": { "type": "string", "maxLength": 160 },
+        "startTime": { "type": "string", "maxLength": 40 },
+        "endTime": { "type": "string", "maxLength": 40 },
+        "bannerUrl": { "type": "string", "maxLength": 2000 },
+        "bannerBlobId": { "type": "string", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "description", "status", "chiefGuest", "venue", "startTime", "endTime", "bannerUrl", "bannerBlobId", "visibility", "createdBy", "createdAt", "updatedAt"]
+    },
+    "EventBannerRecord": {
+      "title": "EventBannerRecord",
+      "description": "Compressed custom event banner image uploaded exclusively by President, Vice President, or Supervisor.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128 },
+        "imageData": { "type": "string", "maxLength": 300000 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "imageData", "updatedBy", "visibility", "updatedAt"]
+    },
+    "ExecutiveBudget": {
+      "title": "ExecutiveBudget",
+      "description": "Strictly isolated financial ledger and faculty Supervisor audit record per event. Readable and writable ONLY by President, Vice President, and Supervisor.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "allocatedAmount": { "type": "number" },
+        "actualExpenditure": { "type": "number" },
+        "breakdownNotes": { "type": "string", "maxLength": 1500 },
+        "auditStatus": { "type": "string", "enum": ["pending_review", "approved", "revision_requested"] },
+        "supervisorComment": { "type": "string", "maxLength": 1000 },
+        "auditedBy": { "type": "string", "maxLength": 128 },
+        "auditedByName": { "type": "string", "maxLength": 100 },
+        "auditedAt": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "eventTitle", "allocatedAmount", "actualExpenditure", "breakdownNotes", "auditStatus", "supervisorComment", "auditedBy", "auditedByName", "auditedAt", "updatedBy", "createdAt", "updatedAt"]
+    },
+    "HelplineConfig": {
+      "title": "HelplineConfig",
+      "description": "UAJK Emergency Campus Helpline configuration editable exclusively by President, Vice President, and Supervisor.",
+      "type": "object",
+      "properties": {
+        "campusSecurity": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "medicalCenter": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "departmentDesk": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "additionalHelplineLabel": { "type": "string", "maxLength": 80 },
+        "additionalHelplineNumber": { "type": "string", "maxLength": 40 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedByRole": { "type": "string", "enum": ["President", "Vice President", "Supervisor"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["campusSecurity", "medicalCenter", "departmentDesk", "additionalHelplineLabel", "additionalHelplineNumber", "visibility", "updatedBy", "updatedByRole", "updatedAt"]
+    },
+    "EventCounter": {
+      "title": "EventCounter",
+      "description": "Public real-time registration counter for an event without exposing student PII.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128 },
+        "count": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "count", "visibility", "updatedAt"]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "Student registration and unique VIP QR attendance pass for a society event.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventTitle": { "type": "string", "maxLength": 140 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "rollNumber": { "type": "string", "maxLength": 32, "pattern": "^[0-9]{2}-(EE|BMET)-[0-9]{1,4}$" },
+        "department": { "type": "string", "enum": ["EE", "BMET"] },
+        "sessionSpan": { "type": "string", "maxLength": 40 },
+        "passCode": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[A-Z0-9\\-]+$" },
+        "checkedIn": { "type": "boolean" },
+        "checkedInBy": { "type": "string", "maxLength": 128 },
+        "checkedInAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "eventTitle", "userId", "studentName", "rollNumber", "department", "sessionSpan", "passCode", "checkedIn", "checkedInBy", "checkedInAt", "createdAt", "updatedAt"]
+    },
+    "SocietyPoll": {
+      "title": "SocietyPoll",
+      "description": "Admin-published interactive consensus poll with real-time tallies.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 500 },
+        "options": { "type": "array" },
+        "voteCounts": { "type": "array" },
+        "totalVotes": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByName": { "type": "string", "maxLength": 100 },
+        "createdByRole": { "type": "string", "enum": ["President", "Vice President", "Supervisor"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "description", "options", "voteCounts", "totalVotes", "status", "visibility", "createdBy", "createdByName", "createdByRole", "createdAt", "updatedAt"]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Individual member ballot enforcing one vote per student per poll.",
+      "type": "object",
+      "properties": {
+        "pollId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "optionIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pollId", "userId", "optionIndex", "createdAt"]
+    },
+    "MemoryPost": {
+      "title": "MemoryPost",
+      "description": "Event photography and video memory post with download and like tracking.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventTitle": { "type": "string", "maxLength": 140 },
+        "caption": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "mediaType": { "type": "string", "enum": ["photo", "video"] },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "localBlobId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorRoll": { "type": "string", "maxLength": 32 },
+        "likesCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "eventTitle", "caption", "mediaType", "mediaUrl", "localBlobId", "authorId", "authorName", "authorRoll", "likesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "MemoryLike": {
+      "title": "MemoryLike",
+      "description": "Like record linking a signed-in member to a memory post.",
+      "type": "object",
+      "properties": {
+        "memoryId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memoryId", "userId", "createdAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Downloadable academic notes, slides, lab manuals, and past papers shared by seniors and faculty.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "courseCode": { "type": "string", "maxLength": 32 },
+        "department": { "type": "string", "enum": ["EE", "BMET", "Common"] },
+        "semester": { "type": "string", "maxLength": 24 },
+        "uploaderId": { "type": "string", "maxLength": 128 },
+        "uploaderName": { "type": "string", "maxLength": 100 },
+        "uploaderRole": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 1500 },
+        "fileName": { "type": "string", "maxLength": 160 },
+        "fileType": { "type": "string", "enum": ["PDF", "Notes", "Slides", "Past Paper", "Lab Manual"] },
+        "fileSizeLabel": { "type": "string", "maxLength": 32 },
+        "resourceUrl": { "type": "string", "maxLength": 1000 },
+        "localBlobId": { "type": "string", "maxLength": 128 },
+        "downloadsCount": { "type": "number" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "courseCode", "department", "semester", "uploaderId", "uploaderName", "uploaderRole", "summary", "fileName", "fileType", "fileSizeLabel", "resourceUrl", "localBlobId", "downloadsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "SocietyNotification": {
+      "title": "SocietyNotification",
+      "description": "Official in-app alerts and announcements published by Society Admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "category": { "type": "string", "enum": ["Event Alert", "Announcement", "Poll", "Academic", "Urgent"] },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByRole": { "type": "string", "maxLength": 60 },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "eventId", "createdBy", "createdByRole", "visibility", "createdAt"]
+    },
+    "AnonymousFeedback": {
+      "title": "AnonymousFeedback",
+      "description": "Anonymous student suggestion or grievance strictly visible only to Executive Admins.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["Suggestion", "Academic", "Event Idea", "Facility", "Grievance"] },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "department": { "type": "string", "enum": ["EE", "BMET", "General"] },
+        "status": { "type": "string", "enum": ["new", "reviewed", "resolved"] },
+        "adminNote": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "subject", "message", "department", "status", "adminNote", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user identity and 3D Student ID credentials; readable only by owner or admin; deletable by owner or admin."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/CnicVerification" },
+      "description": "Split-collection isolated CNIC verification record strictly restricted to the owner and President/Vice President."
+    },
+    "/directoryAppointments/{slotId}": {
+      "schema": { "$ref": "#/entities/DirectoryAppointment" },
+      "description": "Official 22 Society Directory organizer appointments assigned exclusively by CNIC-verified President or Vice President."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Role-based access registry for President, Vice President, and Supervisor."
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/SocietyEvent" },
+      "description": "Public society events catalog managed exclusively by President, Vice President, and Supervisor. Zero financial fields."
+    },
+    "/eventBanners/{eventId}": {
+      "schema": { "$ref": "#/entities/EventBannerRecord" },
+      "description": "Custom compressed event banners managed exclusively by President, Vice President, and Supervisor."
+    },
+    "/executiveBudgets/{eventId}": {
+      "schema": { "$ref": "#/entities/ExecutiveBudget" },
+      "description": "Strictly isolated Executive Budget & Audit Hub ledgers accessible ONLY by President, Vice President, and Supervisor."
+    },
+    "/societyConfig/{configId}": {
+      "schema": { "$ref": "#/entities/HelplineConfig" },
+      "description": "Editable UAJK Emergency Campus Helpline configuration modifiable strictly by President, Vice President, and Supervisor."
+    },
+    "/eventCounts/{eventId}": {
+      "schema": { "$ref": "#/entities/EventCounter" },
+      "description": "Public real-time registration counter atomically synced with registrations."
+    },
+    "/registrations/{regId}": {
+      "schema": { "$ref": "#/entities/EventRegistration" },
+      "description": "Student VIP QR passes; keyed as {eventId}_{userId} for duplicate prevention and PII isolation."
+    },
+    "/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/SocietyPoll" },
+      "description": "Live consensus polls created exclusively by President, Vice President, and Supervisor."
+    },
+    "/polls/{pollId}/votes/{voterUid}": {
+      "schema": { "$ref": "#/entities/PollVote" },
+      "description": "Per-user ballot subcollection guaranteeing one vote per student per poll."
+    },
+    "/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryPost" },
+      "description": "Interactive event photos and videos gallery."
+    },
+    "/memories/{memoryId}/likes/{likerUid}": {
+      "schema": { "$ref": "#/entities/MemoryLike" },
+      "description": "Per-user memory like subcollection synced atomically with likesCount."
+    },
+    "/studyMaterials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Downloadable senior/faculty academic notes and resources repository."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/SocietyNotification" },
+      "description": "In-app official alerts and announcements published by Society Admins."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/AnonymousFeedback" },
+      "description": "Anonymous suggestions and grievances readable and actionable only by Society Admins."
+    }
+  }
+}
