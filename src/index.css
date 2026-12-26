@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Accessible WCAG AAA-friendly type scale — eliminates tiny sub-13px labels app-wide */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.5;
+
+  --color-obsidian: #050B18;
+  --color-navy-950: #050B18;
+  --color-navy-900: #0A1326;
+  --color-navy-800: #0F1D3A;
+  --color-electric: #3B82F6;
+  --color-crimson: #E11D48;
+  --color-champagne: #E5C67E;
+  --color-gold: #D4AF37;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  /* One-tap Large Text (A+) accessibility scaling (120% across all rem units) */
+  html.large-text {
+    font-size: 19.2px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.03125rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  /* Keep Cinzel strictly for large main titles, never small labels or compact headings */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4,
+  button,
+  input,
+  select,
+  textarea,
+  label {
+    font-family: var(--font-sans);
+  }
+
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* High-contrast secondary text boost in dark mode (crisp bright silver #E2E8F0) */
+.dark .dark\:text-\[\#CBD5E1\] {
+  color: #E2E8F0;
+}
+
+.dark .dark\:text-\[\#CBD5E1\]\/90,
+.dark .dark\:text-\[\#CBD5E1\]\/80,
+.dark .dark\:text-\[\#CBD5E1\]\/75,
+.dark .dark\:text-\[\#CBD5E1\]\/70 {
+  color: #E2E8F0;
+}
+
+.dark .dark\:text-slate-400 {
+  color: #E2E8F0;
+}
+
+/* High-contrast secondary text boost in light mode */
+.text-slate-500 {
+  color: #334155;
+}
+
+.text-slate-600 {
+  color: #1E293B;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Airy Luminous Frosted Glass Card — Crisp 1px Metallic Silver-Slate Rim */
+.glass-panel {
+  @apply bg-white/92 dark:bg-[#0F1D3A]/78 backdrop-blur-2xl border border-slate-300/80 dark:border-white/15 shadow-[0_8px_30px_rgba(5,11,24,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_14px_38px_rgba(0,0,0,0.45)];
+}
+
+/* Executive Royal Glass Card — Champagne Gold 1px Metallic Border */
+.glass-executive {
+  @apply bg-white/95 dark:bg-[#0F1D3A]/84 backdrop-blur-2xl border border-[#D4AF37]/45 dark:border-[#E5C67E]/35 shadow-[0_10px_34px_rgba(5,11,24,0.07)] dark:shadow-[inset_0_1px_0_rgba(229,198,126,0.18),0_16px_42px_rgba(0,0,0,0.52)];
+}
+
+.glass-surface {
+  @apply bg-slate-50/95 dark:bg-[#091224]/82 backdrop-blur-xl border border-slate-300/75 dark:border-white/12;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
