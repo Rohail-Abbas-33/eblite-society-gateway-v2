@@ -1,6 +1,0 @@
-{
-  "name": "EBLITE Society Gateway",
-  "description": "Official Progressive Web App for the EBLITE Society (Electrical & Biomedical Leaders in Innovation, Technology & Engineering) at the University of Azad Jammu & Kashmir (UAJK).",
-  "requestFramePermissions": ["camera"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
